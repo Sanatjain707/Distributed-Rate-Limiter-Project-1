@@ -8,11 +8,8 @@ services:
     ports:
       - "6379:6379"
 
-
-
   app:
     build: .
-    restart: always
     container_name: rate-limiter-app
     ports:
       - "8080:8080"
@@ -21,3 +18,13 @@ services:
     environment:
       - SPRING_DATA_REDIS_HOST=redis
       - SPRING_DATA_REDIS_PORT=6379
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"

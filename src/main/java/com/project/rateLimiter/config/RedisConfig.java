@@ -1,4 +1,5 @@
 package com.project.rateLimiter.config;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
@@ -10,7 +11,7 @@ public class RedisConfig {
     @Bean
     public DefaultRedisScript<Long> rateLimiterScript() {
         DefaultRedisScript<Long> script = new DefaultRedisScript<>();
-        script.setLocation(new ClassPathResource("scripts/token_bucket.lua"));
+        script.setLocation(new ClassPathResource("scripts/sliding_window.lua"));
         script.setResultType(Long.class);
         return script;
     }
